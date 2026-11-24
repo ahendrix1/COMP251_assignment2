@@ -14,7 +14,7 @@ being much harder to manage than individual parts. As I got further, I decided t
 
 ### Entities
 
-**HOST** - A Host is an endpoint, server, or network appliance. Each host runs any number of Services, has any number of Addresses, and
+**HOST** - A Host is an endpoint, server, or network appliance. Each host runs any number of Services and has any number of interfaces.
     - host_ID - Three char identifier, shortened form of the hostname. Primary key.
     - hostname - Individual host name, less than 64 characters. 
     - class - Three char identifier. A hosts' class is either 'srv', 'lap', 'net', or 'vrt'; for servers, laptops, network nodes, and virtual hosts.
@@ -23,37 +23,32 @@ being much harder to manage than individual parts. As I got further, I decided t
     - os - Operating system, less than 64 characters.
     - os_ver - Operating system version, less than 10 characters. A value of NULL indicates a rolling or otherwise non-versioned release schedule.
 
-**SERVICE** - A Service is any resource available from the network that does not correspond 1:1 with the devices function (i.e a computer running a print
+**SERVICE** - A Service is any resource available from the network that does not correspond 1:1 with the devices function (i.e a laptop running a print
 server would have a Service, a printer with an internal print server would not.) or solely serve the localhost (i.e a DNS resolver or NTP daemon.). Each
 Service is run by any number of Hosts and has any number of Addresses.
     - srv_ID - Auto-incrementing integer. Primary key.
-    - srv_name - Name of program, less than 32 characters.
+    - name - Name of program, less than 32 characters.
     - desc - Brief description of service, less than 100 characters.
     - srv_ver - Program version, less than 10 characters. A value of NULL indicates an untagged release. 
 
-**ADDRESS** - An Address is a valid IPv4 address. Each address is had by any number of Hosts and a member of any number of zero or one Networks.
-    - addr_in - IP address, exactly 4 bytes.
-    - net_ID - Foreign key. A value of NULL indicates a loopback address.
-
-**NETWORK** - A Network is a collection of Addresses.
-    - net_ID - Auto-incrementing integer. Primary key.
-    - addr_in - IP address of entire network, exactly 4 bytes.
-    - netmask - Netmask, exactly 4 bytes.
-
-**INTERFACE_LIST** - A Interface associates a given Host with a given Address.
+**INTERFACE** - An Interface is a network interface. Each Interface is connected to exactly one Host and any number of Links.
     - if_ID - Auto-incrementing integer. Primary key.
-    - if_name - Interface name, less than 10 characters.
-    - host_ID - Foreign key.
-    - addr_in - Foreign key.
+    - name - OS device name, less than 10 characters.
+    - ipv4 - IPv4 address stored as a 4 byte binary.
+    - ipv6 - IPv6 address stored as a 16 byte binary. Almost all values will be NULL, as my ISP does not offer IPv6
+
+**LINK** - A Link is a connection between exactly two Interfaces.
+    - if_ID - Foreign key
+    - if_ID - Foreign key.
 
 **SERVER_LIST** - A Server associates a given Service with a given Host.
     - host_ID - Foreign key.
     - srv_ID - Foreign key.
 
-**OPEN_PORT_LIST** - An Open_port is a port opened for connection, associated with a specific Service and the Address it listens on.
+**OPEN_PORT_LIST** - An Open_port is a port opened for connection, associated with a specific Service and the Interface it listens on.
     - port - Port which a service connects on, smallint.
     - srv_ID - Foreign key. 
-    - addr_in - Foreign key.
+    - if_ID - Foreign key.
 
 
 
@@ -61,6 +56,5 @@ Service is run by any number of Hosts and has any number of Addresses.
 
 ### Assumptions
     - Are all servers included in Services? - NO, only ones relevant to the broader ecosystem.
-    - Can an Address be IPv6? - NO, because my ISP doesn't offer them and I can't be bothered.
     - Can multiple Hosts run the same service? - YES
     - Can services have multiple ports? - YES
