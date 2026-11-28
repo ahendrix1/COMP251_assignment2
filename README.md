@@ -38,8 +38,7 @@ being much harder to manage than individual parts. As I got further, I decided t
 
 
 **SERVICE** - A Service is any resource available from the network that does not correspond 1:1 with the devices function (i.e a laptop running a print
-server would have a Service, a printer with an internal print server would not.) or solely serve the localhost (i.e a DNS resolver or NTP daemon.). Each
-Service is run by any number of Hosts.
+server would have a Service, a printer with an internal print server would not.) or solely serve the localhost (i.e a DNS resolver or NTP daemon.). A Service is served by an Interface.
 
     - srv_ID - Auto-incrementing integer. Primary key.
 
@@ -50,7 +49,7 @@ Service is run by any number of Hosts.
     - srv_ver - Program version, less than 10 characters. 
         A value of NULL indicates an untagged release. 
 
-**INTERFACE** - An Interface is a network interface. Each Interface is connected to exactly one Host and any number of other Interfaces.
+**INTERFACE** - An Interface is a network interface. Each Interface is connected to exactly one Host and any number of other Interfaces. An Interface can serve any number of servers.
 
     - if_ID - Auto-incrementing integer. Primary key.
 
@@ -67,13 +66,13 @@ Service is run by any number of Hosts.
 
 **LINK_LIST** - A Link is a connection that associates exactly two Interfaces.
 
-    - if_ID - Foreign key
+    - if_ID1 - Foreign key
+
+    - if_ID2 - Foreign key.
+
+**SERVER_LIST** - A Server associates a given Service with a given Interface.
 
     - if_ID - Foreign key.
-
-**SERVER_LIST** - A Server associates a given Service with a given Host.
-
-    - host_ID - Foreign key.
 
     - srv_ID - Foreign key.
 
@@ -81,11 +80,11 @@ Service is run by any number of Hosts.
 
 ### Relationships
 
-A **HOST** <ins>runs</ins> a **SERVICE**, a **SERVICE** is run by a **HOST**. Associated by **SERVER_LIST**
-
 A **HOST** <ins>has</ins> an **INTERFACE**,  an **INTERFACE** is had by a **HOST**.
 
 An **INTERFACE** <ins>connects</ins> to an **INTERFACE**. Associated by **LINK_LIST**.
+
+A **INTERFACE** <ins>serves</ins> a **SERVICE**, a **SERVICE** is served by an **INTERFACE**. Associated by **SERVER_LIST**
 
 ### Assumptions
 
@@ -98,6 +97,8 @@ An **INTERFACE** <ins>connects</ins> to an **INTERFACE**. Associated by **LINK_L
     - Is a hostname required to be a FQDN? - NO, it's just the short form. Having .home.arpa over
         and over would be redundant.
 
-    - Can Links be between more than two interfaces? - NO, mesh topologies are represented by separate
+    - Can Links be between more than two Interfaces? - NO, mesh topologies are represented by separate
         Link entries.
+
+    - Can a Service run on multiple Interfaces? - YES.
     
