@@ -1,87 +1,65 @@
--- DROPS
-DROP DATABASE IF EXISTS network_db;
+DROP TABLE LINK_LIST;
+DROP TABLE INTERFACE;
+DROP TABLE SERVER_LIST;
+DROP TABLE HOST;
+DROP TABLE SERVICE;
 
--- SCHEMA
-CREATE DATABASE IF NOT EXISTS network_db;
 
--- SCHEMA
-CREATE TABLE CLIENT  (
-	clientID	INT NOT NULL AUTO_INCREMENT,
-	client_name VARCHAR(55) NOT NULL,
-	client_address VARCHAR(55) NOT NULL,
-	client_age INT NOT NULL,
+CREATE TABLE HOST  (
+	host_ID	CHAR(3) NOT NULL,
+	host_name VARCHAR(64) NOT NULL,
+	class CHAR(3) NOT NULL,
+	host_desc VARCHAR(100) NOT NULL,
+	sn VARCHAR(32) NOT NULL,
+	os VARCHAR(64) NOT NULL,
+	os_ver VARCHAR(10),
  	
-	PRIMARY KEY (clientID)
+	PRIMARY KEY (host_ID)
 );
 
-CREATE TABLE POLICY (
-	policyID INT NOT NULL AUTO_INCREMENT,
-	policyType VARCHAR(55) NOT NULL,
-	policyTerm VARCHAR(45) NOT NULL,
-	policyLimits VARCHAR(100) NOT NULL,
+CREATE TABLE SERVICE (
+	srv_ID INT NOT NULL AUTO_INCREMENT,
+	name VARCHAR(32) NOT NULL,
+	srv_desc VARCHAR(100) NOT NULL,
+	srv_ver VARCHAR(10) NOT NULL,
 	
-	PRIMARY KEY (policyID)
+	PRIMARY KEY (srv_ID)
 );
 
-CREATE TABLE POLICY_LIST (
-	CLIENT_clientID INT NOT NULL,
-	POLICY_policyID INT NOT NULL,
-
-	CONSTRAINT fk_client FOREIGN KEY (CLIENT_clientID) REFERENCES CLIENT(clientID) ON DELETE CASCADE ON UPDATE CASCADE,
-	CONSTRAINT fk_policy FOREIGN KEY (POLICY_policyID) REFERENCES POLICY(policyID) ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY (CLIENT_clientID, POLICY_policyID)
-);
+CREATE TABLE INTERFACE (
+	if_ID INT NOT NULL AUTO_INCREMENT,
+	HOST_host_ID CHAR(3) NOT NULL,
+	if_name VARCHAR(10) NOT NULL,
 	
--- INSERTS
+	CONSTRAINT fk_if_host FOREIGN KEY(HOST_host_ID) REFERENCES HOST(host_ID)
+	ON DELETE CASCADE,
 
-INSERT INTO insurance_db.CLIENT (client_name,client_address,client_age) VALUES
-	 ('James Clark','1001 Plymouth Ave',38),
-	 ('Leah Nicole','2401 Chicago Ave. #212',36),
-	 ('Silas Alexander','5012 Humboldt Lane',22),
-	 ('Noah Charles','501 College Ave.',25),
-	 ('Chris Isaac','228 e, 149th st.',37),
-	 ('Noah Charles','501 College Ave.',25),
-	 ('Brittney Owens','321 Thursday Ave.',42),
-	 ('Kurt Douglas','123 Mt. Glenwood',58),
-	 ('Areta Farries','789 Touy Ave.',62),
-	 ('Jessica Daniel','698 Featherstone',47);
-INSERT INTO insurance_db.CLIENT (client_name,client_address,client_age) VALUES
-	 ('Gary Moore','698 Featherstone',48),
-	 ('Elnora Daniel','698 Featherstone',61),
-	 ('Daniel Moore','698 Featherstone',22),
-	 ('Cheryl Pearson','228 e, 149th st.',67);
-INSERT INTO insurance_db.POLICY (policyType,policyTerm,policyLimits) VALUES
-	 ('Home','yearly','$100,000 '),
-	 ('Home','yearly','$250,000 '),
-	 ('Home','yearly','$500,000 '),
-	 ('Home','yearly','$1,000,000 '),
-	 ('Home','6-month','$100,000 '),
-	 ('Home','6-month','$250,000 '),
-	 ('Home','6-month','$500,000 '),
-	 ('Home','6-month','$1,000,000 '),
-	 ('Car','yearly','$60,000 '),
-	 ('Car','yearly','$120,000 ');
-INSERT INTO insurance_db.POLICY (policyType,policyTerm,policyLimits) VALUES
-	 ('Car','6-month','$60,000 '),
-	 ('Car','6-month','$120,000 ');
-INSERT INTO insurance_db.POLICY_LIST (CLIENT_clientID,POLICY_policyID) VALUES
-	 (2,1),
-	 (9,1),
-	 (13,1),
-	 (2,4),
-	 (5,4),
-	 (8,5),
-	 (14,6),
-	 (11,7),
-	 (1,8),
-	 (3,8);
-INSERT INTO insurance_db.POLICY_LIST (CLIENT_clientID,POLICY_policyID) VALUES
-	 (7,9),
-	 (1,10),
-	 (3,10),
-	 (7,10),
-	 (10,10),
-	 (6,11),
-	 (4,12);
+	PRIMARY KEY (if_ID)
+);
 
--- QUERIES
+CREATE TABLE LINK_LIST (
+	INTERFACE_if_ID1 INT NOT NULL,
+	INTERFACE_if_ID2 INT NOT NULL,
+
+	CONSTRAINT fk__lnk_if1 FOREIGN KEY (INTERFACE_if_ID1) REFERENCES INTERFACE(if_ID)
+	ON DELETE CASCADE,
+	
+	CONSTRAINT fk_lnk_if2 FOREIGN KEY (INTERFACE_if_ID2) REFERENCES INTERFACE(if_ID)
+	ON DELETE CASCADE,
+	
+	PRIMARY KEY (INTERFACE_if_ID1, INTERFACE_if_ID2)
+);
+
+CREATE TABLE SERVER_LIST (
+	HOST_host_ID CHAR(3) NOT NULL,
+	SERVICE_srv_ID INT NOT NULL,
+
+	CONSTRAINT fk_srv_host FOREIGN KEY (HOST_host_ID) REFERENCES HOST(host_ID)
+	ON DELETE CASCADE,
+
+	CONSTRAINT fk_srv_service FOREIGN KEY (SERVICE_srv_ID) 
+	REFERENCES SERVICE(srv_ID) ON DELETE CASCADE,
+
+	PRIMARY KEY (HOST_host_ID, SERVICE_srv_ID)
+);
+

@@ -56,7 +56,7 @@ Service is run by any number of Hosts.
 
     - host_ID - Foreign key.
 
-    - name - OS device name, less than 10 characters.
+    - if_name - OS device name, less than 10 characters.
 
     - ipv4 - IPv4 address stored as a 4 byte binary. Can be NULL.
 
