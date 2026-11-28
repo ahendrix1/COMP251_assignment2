@@ -8,7 +8,7 @@ what services are running, and what else it is connected to. Additionally, I wan
 the parts missing from each computer.
 
 As I've been working on this, the parts tracking has turned into managing the various tasks I want to get done with each host. This is largely due to those
-being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how they each host is used.
+being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how each host is used.
 
 ## Business Rules
 
@@ -81,12 +81,23 @@ Service is run by any number of Hosts.
 
 ### Relationships
 
+A **HOST** <ins>runs</ins> a **SERVICE**, a **SERVICE** is run by a **HOST**. Associated by **SERVER_LIST**
+
+A **HOST** <ins>has</ins> an **INTERFACE**,  an **INTERFACE** is had by a **HOST**.
+
+An **INTERFACE** <ins>connects</ins> to an **INTERFACE**. Associated by **LINK_LIST**.
+
 ### Assumptions
 
-    - Are all servers included in Services? - NO, only ones relevant to 
-        the broader ecosystem.
+    - Can an IP address be NULL? - YES, as the network is primarily IPv4. 
+        Both IP addresses can be NULL if the host is only addressable by MAC (i.e, a switch).
 
-    - Can multiple Hosts run the same service? - YES
+    - Are all services recorded? - NO, as most services solely serve the localhost, and as such
+        are of little relevance to the structure of the whole network.
 
-    - Can services have multiple ports? - YES
+    - Is a hostname required to be a FQDN? - NO, it's just the short form. Having .home.arpa over
+        and over would be redundant.
 
+    - Can Links be between more than two interfaces? - NO, mesh topologies are represented by separate
+        Link entries.
+    
