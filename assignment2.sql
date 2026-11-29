@@ -12,9 +12,9 @@ CREATE TABLE HOST  (
 	host_name VARCHAR(64) UNIQUE NOT NULL,
 	class CHAR(3) NOT NULL,
 	host_desc VARCHAR(100) NOT NULL,
-	sn VARCHAR(32) NOT NULL,
+	sn VARCHAR(32),
 	os VARCHAR(64) NOT NULL,
-	os_ver VARCHAR(10),
+	os_ver VARCHAR(64),
  	
 	PRIMARY KEY (host_ID)
 );
@@ -69,4 +69,28 @@ CREATE TABLE SERVER_LIST (
 
 	PRIMARY KEY (SERVICE_srv_ID, INTERFACE_if_ID)
 );
+
+-- INSERT
+INSERT INTO HOST (host_ID, host_name, class, host_desc, sn, os, os_ver) VALUES
+	('MAD', 'Madeline', 'lap', 'Main laptop. Thinkpad X13.', NULL,
+		'OpenBSD', NULL),
+	('CEL', 'Celestine', 'srv', 'Home network server. Ideapad G50/70.', NULL,
+		'Alpine Linux', '3.24'), 
+	('BER', 'Bernadette', 'lap', 'Test laptop. IBM Thinkpad R51.', NULL,
+		'9front', 'THIS WAS SUPPOSED TO BE FUN'),
+	('AGR', 'Agrippina', 'vrt', 'Cloud VPS with addressable IP', NULL,
+		'OpenBSD', '8.0'),
+	('PRO', 'Proserpina', 'net', 'Home router. NETGEAR R6700.', NULL, 
+		'FreshTomato', '2026.5'),
+	('CHR', 'Charybdis', 'net', 'VPN hub. Google AC-1304.', NULL,
+		'OpenWRT', '25.12.6'),
+	('LAV', 'Lavinia', 'net', 'TBD. Google AC-1304.', NULL,
+		'Stock', NULL),
+	('JUL', 'Julianna', 'srv', 'Missing cord, will be DMZ host. Dell GX240.',
+		NULL, 'Windows XP Pro', NULL),
+	('EVE', 'Eveline', 'srv', 'Missing storage and power, will be storage.',
+		NULL, 'None', NULL);
+
+INSERT INTO SERVICE (name, srv_desc, srv_ver) VALUES
+	(
 

@@ -14,7 +14,7 @@ being much harder to manage than individual parts. As I got further, I decided t
 
 ### Entities
 
-**HOST** - A Host is an endpoint, server, or network appliance. Each Host runs any number of Services and has any number of Interfaces.
+**HOST** - A Host is an endpoint, server, or network appliance. Each Host has any number of interfaces.
 
     - host_ID - Three char identifier, shortened form of the hostname.
         Primary key.
@@ -32,9 +32,9 @@ being much harder to manage than individual parts. As I got further, I decided t
 
     - os - Operating system, less than 64 characters.
 
-    - os_ver - Operating system version, less than 10 characters.
-        A value of NULL indicates a rolling or otherwise non-versioned 
-        release schedule.
+    - os_ver - Operating system version, less than 64 characters.
+        A value of NULL either indicates a rolling, non-versioned 
+        release schedule or that I'm unable to tell.
 
 
 **SERVICE** - A Service is any resource available from the network that does not correspond 1:1 with the devices function (i.e a laptop running a print
