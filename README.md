@@ -5,10 +5,10 @@ As I slowly accumulate more and more computers, all in different stages of repai
 using just pen and paper or flat text files. As such, I'm creating a basic machine inventory database that can be used to store and track the status of
 each machine. The database should store identifying information such as the MAC address and SN, along with information about the use case,
 what services are running, and what else it is connected to. Additionally, I want to track the loose hardware I have lying around, as well as
-the parts missing from each computer.
+the parts missing from each computer. A lot of this is going to be rearranged during this break.
 
 As I've been working on this, the parts tracking has turned into managing the various tasks I want to get done with each host. This is largely due to those
-being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how each host is used.
+being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how each host is used. A lot of the specifics are NULL values, largely for security / privacy.
 
 ## Business Rules
 
@@ -57,7 +57,7 @@ server would have a Service, a printer with an internal print server would not.)
 
     - if_name - OS device name, less than 10 characters.
 
-    - ipv4 - IPv4 address stored as a 4 byte binary. Can be NULL.
+    - ipv4 - IPv4 address stored as a 4 byte unsigned INT. Can be NULL.
 
     - ipv6 - IPv6 address stored as a 16 byte binary. 
         Almost all values will be NULL, as my ISP does not offer IPv6

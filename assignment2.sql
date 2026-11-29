@@ -23,7 +23,7 @@ CREATE TABLE SERVICE (
 	srv_ID INT NOT NULL AUTO_INCREMENT,
 	name VARCHAR(32) NOT NULL,
 	srv_desc VARCHAR(100) NOT NULL,
-	srv_ver VARCHAR(10) NOT NULL,
+	srv_ver VARCHAR(10),
 
 	
 	PRIMARY KEY (srv_ID)
@@ -33,8 +33,8 @@ CREATE TABLE INTERFACE (
 	if_ID INT NOT NULL AUTO_INCREMENT,
 	HOST_host_ID CHAR(3) NOT NULL,
 	if_name VARCHAR(10) NOT NULL,
-	ipv4 BINARY(4) UNIQUE,
-	ipv6 BINARY(16) UNIQUE,
+	ipv4 INT UNSIGNED,
+	ipv6 BINARY(16),
 	mac BINARY(6),
 	
 	CONSTRAINT fk_if_host FOREIGN KEY (HOST_host_ID) REFERENCES HOST(host_ID)
@@ -84,7 +84,7 @@ INSERT INTO HOST (host_ID, host_name, class, host_desc, sn, os, os_ver) VALUES
 		'FreshTomato', '2026.5'),
 	('CHR', 'Charybdis', 'net', 'VPN hub. Google AC-1304.', NULL,
 		'OpenWRT', '25.12.6'),
-	('LAV', 'Lavinia', 'net', 'TBD. Google AC-1304.', NULL,
+	('LAV', 'Lavinia', 'net', 'Missing cord. Google AC-1304.', NULL,
 		'Stock', NULL),
 	('JUL', 'Julianna', 'srv', 'Missing cord, will be DMZ host. Dell GX240.',
 		NULL, 'Windows XP Pro', NULL),
@@ -92,5 +92,63 @@ INSERT INTO HOST (host_ID, host_name, class, host_desc, sn, os, os_ver) VALUES
 		NULL, 'None', NULL);
 
 INSERT INTO SERVICE (name, srv_desc, srv_ver) VALUES
-	(
+	('deluge', 'p2p client + webserver', NULL),
+	('nginx', 'internal webserver', NULL),
+	('radicale', 'CalDAV', NULL),
+	('jellyfin', 'Media server', NULL),
+	('pihole', 'DNS adblock', NULL),
+	('unbound', 'DNS resolver + cache', NULL),
+	('dnsmasq', 'DHCP', NULL),
+	('sshd', 'SSH', NULL),
+	('httpd', 'HTTP server', NULL),
+	('fingerd', 'Finger', NULL);
+
+INSERT INTO INTERFACE (HOST_host_ID, if_name, ipv4, ipv6, mac) VALUES
+	('MAD', 'qwx0', INET_ATON('192.168.1.25'), NULL, NULL), 
+	('CEL', 'eth0', INET_ATON('192.168.2.1'), NULL, NULL), 
+	('BER', 'fxp0', INET_ATON('192.168.2.3'), NULL, NULL),
+	('PRO', 'br0', INET_ATON('192.168.3.1'), NULL, NULL),
+	('PRO', 'wl0', INET_ATON('192.168.3.1'), NULL, NULL),
+	('PRO', 'wl1', INET_ATON('192.168.3.1'), NULL, NULL),
+	('AGR', 'vio0', NULL, NULL, NULL),
+	('CHR', 'eth0', INET_ATON('192.168.3.2'), NULL, NULL),
+	('MAD', 'wg0', INET_ATON('10.66.1.25'), NULL, NULL),
+	('CEL', 'wg0', INET_ATON('10.66.2.1'), NULL, NULL),
+	('AGR', 'wg0', INET_ATON('10.66.3.1'), NULL, NULL),
+	('CHR', 'wg0', INET_ATON('10.66.3.2'), NULL, NULL),
+	('MAD', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
+	('CEL', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
+	('BER', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
+	('PRO', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
+	('AGR', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
+	('CHR', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL);
+
+INSERT INTO LINK_LIST (INTERFACE_if_ID1, INTERFACE_if_ID2) VALUES
+	(1,6),
+	(2,4),
+	(3,4),
+	(7,4),
+	(9,11),
+	(10,11),
+	(12,11);
+
+INSERT INTO SERVER_LIST (SERVICE_srv_ID, INTERFACE_if_ID) VALUES
+	(1,2),
+	(2,2),
+	(2,10),
+	(3,2),
+	(4,2),
+	(5,2),
+	(6,14),
+	(7,4),
+	(7,5),
+	(7,6),
+	(8,2),
+	(8,9),
+	(8,10),
+	(8,11),
+	(8,12),
+	(9,7),
+	(10,7);
+
 
