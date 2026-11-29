@@ -21,7 +21,7 @@ CREATE TABLE HOST  (
 
 CREATE TABLE SERVICE (
 	srv_ID INT NOT NULL AUTO_INCREMENT,
-	name VARCHAR(32) NOT NULL,
+	srv_name VARCHAR(32) NOT NULL,
 	srv_desc VARCHAR(100) NOT NULL,
 	srv_ver VARCHAR(10),
 
@@ -91,7 +91,7 @@ INSERT INTO HOST (host_ID, host_name, class, host_desc, sn, os, os_ver) VALUES
 	('EVE', 'Eveline', 'srv', 'Missing storage and power, will be storage.',
 		NULL, 'None', NULL);
 
-INSERT INTO SERVICE (name, srv_desc, srv_ver) VALUES
+INSERT INTO SERVICE (srv_name, srv_desc, srv_ver) VALUES
 	('deluge', 'p2p client + webserver', NULL),
 	('nginx', 'internal webserver', NULL),
 	('radicale', 'CalDAV', NULL),
@@ -151,4 +151,12 @@ INSERT INTO SERVER_LIST (SERVICE_srv_ID, INTERFACE_if_ID) VALUES
 	(9,7),
 	(10,7);
 
+-- QUERIES
 
+-- HOST
+-- list all servers and their descriptions
+
+-- SERVICE
+-- INTERFACE
+-- LINK_LIST
+-- SERVER_LIST
