@@ -8,7 +8,7 @@ what services are running, and what else it is connected to. Additionally, I wan
 the parts missing from each computer. A lot of this is going to be rearranged during this break.
 
 As I've been working on this, the parts tracking has turned into managing the various tasks I want to get done with each host. This is largely due to those
-being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how each host is used. A lot of the specifics are NULL values, largely for security / privacy.
+being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how each host is used. A lot of the specifics are NULL values, largely for security / privacy / paranoia.
 
 ## Business Rules
 
@@ -19,13 +19,13 @@ being much harder to manage than individual parts. As I got further, I decided t
     - host_ID - Three char identifier, shortened form of the hostname.
         Primary key.
 
-    - hostname - Individual host name, less than 64 characters. 
+    - host_name - Individual host name, less than 64 characters. 
 
     - class - Three char identifier. A hosts' class is either 
         'srv', 'lap', 'net', or 'vrt'; for servers, laptops, network nodes,
         and virtual hosts.
 
-    - desc - Use case and notable info, less than 100 characters.
+    - host_desc - Use case and notable info, less than 100 characters.
 
     - sn - Serial number for off the shelf hardware, less than 32 characters. 
         Can be NULL.
