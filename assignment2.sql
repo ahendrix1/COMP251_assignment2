@@ -104,8 +104,8 @@ INSERT INTO SERVICE (srv_name, srv_desc, srv_ver) VALUES
 	('fingerd', 'Finger', NULL);
 
 INSERT INTO INTERFACE (HOST_host_ID, if_name, ipv4, ipv6, mac) VALUES
-	('MAD', 'qwx0', INET_ATON('192.168.1.25'), NULL, NULL), 
-	('CEL', 'eth0', INET_ATON('192.168.2.1'), NULL, NULL), 
+	('MAD', 'qwx0', INET_ATON('192.168.1.25'), NULL, NULL),
+	('CEL', 'eth0', INET_ATON('192.168.2.1'), NULL, NULL),
 	('BER', 'fxp0', INET_ATON('192.168.2.3'), NULL, NULL),
 	('PRO', 'br0', INET_ATON('192.168.3.1'), NULL, NULL),
 	('PRO', 'wl0', INET_ATON('192.168.3.1'), NULL, NULL),
@@ -121,16 +121,8 @@ INSERT INTO INTERFACE (HOST_host_ID, if_name, ipv4, ipv6, mac) VALUES
 	('BER', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
 	('PRO', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
 	('AGR', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
-	('CHR', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL);
-
-INSERT INTO LINK_LIST (INTERFACE_if_ID1, INTERFACE_if_ID2) VALUES
-	(1,6),
-	(2,4),
-	(3,4),
-	(7,4),
-	(9,11),
-	(10,11),
-	(12,11);
+	('CHR', 'lo0', INET_ATON('127.0.0.1'), NULL, NULL),
+	('PRO', 'wlan0', NULL, NULL, NULL);
 
 INSERT INTO SERVER_LIST (SERVICE_srv_ID, INTERFACE_if_ID) VALUES
 	(1,2),
@@ -151,12 +143,65 @@ INSERT INTO SERVER_LIST (SERVICE_srv_ID, INTERFACE_if_ID) VALUES
 	(9,7),
 	(10,7);
 
+INSERT INTO LINK_LIST (INTERFACE_if_ID1, INTERFACE_if_ID2) VALUES
+	(1,6),
+	(2,4),
+	(3,4),
+	(7,19),
+	(9,11),
+	(10,11),
+	(12,11);
+
+
 -- QUERIES
 
 -- HOST
 -- list all servers and their descriptions
+SELECT host_name, host_desc
+FROM HOST
+WHERE class = "srv";
+
+-- Count hosts by OS
+SELECT os, COUNT(*)
+FROM HOST
+GROUP BY os;
+
+-- grab hosts running obsd -current
+SELECT *
+FROM HOST
+WHERE os = 'OpenBSD' AND os_ver IS NULL;
+
+-- get wireguard addresses and host info.
+SELECT host_name, host_desc, INET_NTOA(ipv4)
+FROM HOST
+LEFT JOIN INTERFACE ON HOST_host_ID = host_ID
+WHERE INET_ATON('10.66.1.0') < ipv4 AND ipv4 < INET_ATON('10.66.3.254');
+
+-- grab hosts connected to Proserpina
+SELECT host_name, host_name, if_name
+FROM HOST
+JOIN INTERFACE ON HOST_host_ID = host_ID
+LEFT JOIN LINK_LIST ON if_ID = INTERFACE_if_ID1
+WHERE INTERFACE_if_ID2 = ANY (SELECT if_ID FROM INTERFACE WHERE HOST_host_ID = 'PRO');
 
 -- SERVICE
--- INTERFACE
--- LINK_LIST
--- SERVER_LIST
+-- all services running on Celestine
+SELECT srv_name, srv_desc
+FROM SERVICE
+INNER JOIN SERVER_LIST ON srv_ID = SERVICE_srv_ID
+INNER JOIN INTERFACE ON if_ID = INTERFACE_if_ID
+WHERE HOST_host_ID = 'CEL';
+
+-- every ssh instance and interface. trying new join trick
+SELECT HOST_host_ID, if_name
+FROM SERVER_LIST
+LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
+RIGHT JOIN INTERFACE ON INTERFACE_if_ID = if_ID
+WHERE srv_name = 'sshd';
+
+-- all servers on wireguard
+SELECT srv_name, if_name, INET_NTOA(ipv4)
+FROM SERVER_LIST
+LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
+RIGHT JOIN INTERFACE ON INTERFACE_if_ID = if_ID
+WHERE INET_ATON('10.66.1.0') < ipv4 AND ipv4 < INET_ATON('10.66.3.254');
