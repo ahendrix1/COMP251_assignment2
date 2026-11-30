@@ -155,6 +155,7 @@ INSERT INTO LINK_LIST (INTERFACE_if_ID1, INTERFACE_if_ID2) VALUES
 
 -- QUERIES
 
+
 -- HOST
 -- list all servers and their descriptions
 SELECT host_name, host_desc
@@ -191,16 +192,24 @@ SELECT srv_name, srv_desc
 FROM SERVICE
 WHERE srv_desc LIKE '%DNS%';
 
+
 -- INTERFACE
 -- All interfaces on Agrippina
 SELECT if_name, INET_NTOA(ipv4)
-WHERE HOST_host_ID = 'AGR'
+WHERE HOST_host_ID = 'AGR';
 
 -- interfaces per host
-SELECT HOST_host_ID, host_name, COUNT(*)
+SELECT HOST_host_ID, host_name, COUNT(*))
 FROM INTERFACE
 JOIN HOST ON HOST_host_ID = host_ID
 GROUP BY host_name;
+
+-- host with address 192.168.3.1
+SELECT host_name, host_desc, INET_NTOA(ipv4)
+FROM INTERFACE
+JOIN HOST ON HOST_host_ID = host_ID
+WHERE ipv4 = INET_ATON('192.168.3.1')
+
 
 -- SERVER_LIST
 -- all servers on wireguard
@@ -223,6 +232,7 @@ FROM SERVER_LIST
 LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
 JOIN LINK_LIST ON INTERFACE_if_ID1 = if_ID
 WHERE if_ID = 4;
+
 
 -- LINK_LIST
 -- grab hosts connected to Proserpina
