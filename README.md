@@ -96,9 +96,48 @@ A **INTERFACE** <ins>serves</ins> a **SERVICE**, a **SERVICE** is served by an *
 
     - Is a hostname required to be a FQDN? - NO, it's just the short form. Having .home.arpa over
         and over would be redundant.
-
+        
     - Can Links be between more than two Interfaces? - NO, mesh topologies are represented by separate
         Link entries.
 
     - Can a Service run on multiple Interfaces? - YES.
     
+
+## Queries
+### HOST
+<img width="536" height="120" alt="Screenshot from 2026-11-30 at 10_12_42 113979819" src="https://github.com/user-attachments/assets/51687eca-4c00-49d0-af49-74e8d5697003" />
+
+<img width="336" height="250" alt="Screenshot from 2026-11-30 at 10_12_49 733731750" src="https://github.com/user-attachments/assets/cf85b09f-cbea-4e1f-ad3e-979fdc9f5535" />
+
+<img width="629" height="136" alt="Screenshot from 2026-11-30 at 10_12_55 937888108" src="https://github.com/user-attachments/assets/e1fa6b3c-21c0-4e01-ae7e-b0404ce2aa89" />
+
+### SERVICE
+<img width="333" height="264" alt="Screenshot from 2026-11-30 at 10_13_11 511627267" src="https://github.com/user-attachments/assets/bc7f4694-513c-4f46-abc7-df293cd31790" />
+
+<img width="626" height="68" alt="Screenshot from 2026-11-30 at 10_13_52 541690320" src="https://github.com/user-attachments/assets/93c5acf0-01b0-4a30-b243-14342935bfab" />
+
+<img width="381" height="88" alt="Screenshot from 2026-11-30 at 10_14_13 308385638" src="https://github.com/user-attachments/assets/65f5ef82-84e3-48b3-add5-ff80934faa46" />
+
+### INTERFACE
+<img width="432" height="125" alt="Screenshot from 2026-11-30 at 10_14_19 411015066" src="https://github.com/user-attachments/assets/895fffe7-2fab-4590-9638-a7bcd83c3dab" />
+
+
+<img width="638" height="178" alt="Screenshot from 2026-11-30 at 10_14_26 481966605" src="https://github.com/user-attachments/assets/05feee4c-cd1b-438e-b642-34595b3189be" />
+
+<img width="602" height="118" alt="Screenshot from 2026-11-30 at 10_16_49 378976686" src="https://github.com/user-attachments/assets/5985e31d-3dca-4980-876e-29296e0601cc" />
+
+### SERVER_LIST
+<img width="601" height="160" alt="Screenshot from 2026-11-30 at 10_14_34 944332332" src="https://github.com/user-attachments/assets/ee15d9fd-5b63-44a2-91c0-875059778c63" />
+
+<img width="417" height="161" alt="Screenshot from 2026-11-30 at 10_14_46 316277114" src="https://github.com/user-attachments/assets/4bf19f64-5f2a-4488-a348-ca02816c8874" />
+
+<img width="402" height="178" alt="Screenshot from 2026-11-30 at 10_14_51 576866043" src="https://github.com/user-attachments/assets/09301794-d8fb-4965-8105-ee7b9853d87e" />
+
+
+### LINK_LIST
+<img width="396" height="133" alt="Screenshot from 2026-11-30 at 10_14_57 886795962" src="https://github.com/user-attachments/assets/7b217aaf-5647-4ba5-943b-539914a7a292" />
+
+<img width="632" height="189" alt="Screenshot from 2026-11-30 at 10_15_12 494566343" src="https://github.com/user-attachments/assets/12f76aef-9ae1-4ce0-81a5-6e75aa650dcc" />
+
+
+<img width="834" height="229" alt="Screenshot from 2026-11-30 at 10_15_30 949092082" src="https://github.com/user-attachments/assets/adefcfc3-6d3c-4abd-934a-2255402d477d" />
