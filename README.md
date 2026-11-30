@@ -6,7 +6,6 @@ using just pen and paper or flat text files. As such, I'm creating a basic machi
 each machine. The database should store identifying information such as the MAC address and SN, along with information about the use case,
 what services are running, and what else it is connected to. Additionally, I want to track the loose hardware I have lying around, as well as
 the parts missing from each computer. A lot of this is going to be rearranged during this break.
-https://github.com/ahendrix1/COMP251_assignment2/edit/main/README.md
 As I've been working on this, the parts tracking has turned into managing the various tasks I want to get done with each host. This is largely due to those
 being much harder to manage than individual parts. As I got further, I decided to remove both and focus more on describing the structure of the network and how each host is used. A lot of the specifics are NULL values, largely for security / privacy / paranoia.
 
