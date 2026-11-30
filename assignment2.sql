@@ -166,23 +166,12 @@ SELECT os, COUNT(*)
 FROM HOST
 GROUP BY os;
 
--- grab hosts running obsd -current
-SELECT *
-FROM HOST
-WHERE os = 'OpenBSD' AND os_ver IS NULL;
-
 -- get wireguard addresses and host info.
 SELECT host_name, host_desc, INET_NTOA(ipv4)
 FROM HOST
 LEFT JOIN INTERFACE ON HOST_host_ID = host_ID
 WHERE INET_ATON('10.66.1.0') < ipv4 AND ipv4 < INET_ATON('10.66.3.254');
 
--- grab hosts connected to Proserpina
-SELECT host_name, host_name, if_name
-FROM HOST
-JOIN INTERFACE ON HOST_host_ID = host_ID
-LEFT JOIN LINK_LIST ON if_ID = INTERFACE_if_ID1
-WHERE INTERFACE_if_ID2 = ANY (SELECT if_ID FROM INTERFACE WHERE HOST_host_ID = 'PRO');
 
 -- SERVICE
 -- all services running on Celestine
@@ -192,16 +181,56 @@ INNER JOIN SERVER_LIST ON srv_ID = SERVICE_srv_ID
 INNER JOIN INTERFACE ON if_ID = INTERFACE_if_ID
 WHERE HOST_host_ID = 'CEL';
 
--- every ssh instance and interface. trying new join trick
-SELECT HOST_host_ID, if_name
-FROM SERVER_LIST
-LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
-RIGHT JOIN INTERFACE ON INTERFACE_if_ID = if_ID
+-- all info about sshd
+SELECT *
+FROM SERVICE
 WHERE srv_name = 'sshd';
 
+-- DNS services
+SELECT srv_name, srv_desc
+FROM SERVICE
+WHERE srv_desc LIKE '%DNS%';
+
+-- INTERFACE
+-- All interfaces on Agrippina
+SELECT if_name, INET_NTOA(ipv4)
+WHERE HOST_host_ID = 'AGR'
+
+-- interfaces per host
+SELECT HOST_host_ID, host_name, COUNT(*)
+FROM INTERFACE
+JOIN HOST ON HOST_host_ID = host_ID
+GROUP BY host_name;
+
+-- SERVER_LIST
 -- all servers on wireguard
 SELECT srv_name, if_name, INET_NTOA(ipv4)
 FROM SERVER_LIST
 LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
 RIGHT JOIN INTERFACE ON INTERFACE_if_ID = if_ID
 WHERE INET_ATON('10.66.1.0') < ipv4 AND ipv4 < INET_ATON('10.66.3.254');
+
+-- every ssh instance and interface
+SELECT HOST_host_ID, if_name
+FROM SERVER_LIST
+LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
+RIGHT JOIN INTERFACE ON INTERFACE_if_ID = if_ID
+WHERE srv_name = 'sshd';
+
+-- everything on the home ethernet
+SELECT srv_name, srv_desc
+FROM SERVER_LIST
+LEFT JOIN SERVICE ON SERVICE_srv_ID = srv_ID
+JOIN LINK_LIST ON INTERFACE_if_ID1 = if_ID
+WHERE if_ID = 4;
+
+-- LINK_LIST
+-- grab hosts connected to Proserpina
+SELECT host_name, host_name, if_name
+FROM HOST
+JOIN INTERFACE ON HOST_host_ID = host_ID
+LEFT JOIN LINK_LIST ON if_ID = INTERFACE_if_ID1
+WHERE INTERFACE_if_ID2 = ANY (SELECT if_ID FROM INTERFACE WHERE HOST_host_ID = 'PRO');
+
+-- i have no idea
+SELECT 

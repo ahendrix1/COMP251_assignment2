@@ -42,9 +42,9 @@ server would have a Service, a printer with an internal print server would not.)
 
     - srv_ID - Auto-incrementing integer. Primary key.
 
-    - name - Name of program, less than 32 characters.
+    - srv_name - Name of program, less than 32 characters.
 
-    - desc - Brief description of service, less than 100 characters.
+    - srv_desc - Brief description of service, less than 100 characters.
 
     - srv_ver - Program version, less than 10 characters. 
         A value of NULL indicates an untagged release. 
